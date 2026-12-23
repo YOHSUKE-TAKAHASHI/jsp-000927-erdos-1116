@@ -1,0 +1,18 @@
+JSP-000927 / Erdos Problem #1116 — Lean 4 (v4.33.1) Axiom Audit
+Command: lake env lean --stdin (importing Erdos1116)
+
+Erdos1116.erdos_1116 : ∃ f, Differentiable ℂ f ∧ ∀ (a b : ℂ), a ≠ b → Erdos1116.UnboundedCountRatio f a b
+Erdos1116.erdos_1116_meromorphic :
+  ∃ f, MeromorphicOn f Set.univ ∧ ∀ (a b : ℂ), a ≠ b → Erdos1116.UnboundedCountRatio f a b
+Erdos1116.erdos_1116_closed_disc :
+  ∃ f, Differentiable ℂ f ∧ ∀ (a b : ℂ), a ≠ b → Erdos1116.UnboundedCountRatioClosed f a b
+Erdos1116.erdos_1116_limsup_top :
+  ∃ f,
+    Differentiable ℂ f ∧
+      ∀ (a b : ℂ),
+        a ≠ b →
+          Filter.limsup (fun r => ↑(↑(Erdos1116.aPointCount f r a) / ↑(Erdos1116.aPointCount f r b))) Filter.atTop = ⊤
+'Erdos1116.erdos_1116' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1116.erdos_1116_meromorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1116.erdos_1116_closed_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1116.erdos_1116_limsup_top' depends on axioms: [propext, Classical.choice, Quot.sound]
